@@ -1,0 +1,155 @@
+<% pageTitle='About' %>
+  <style>
+    .page-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 80px 40px;
+    }
+
+    .page-content {
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .page-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--dark-blue);
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+
+    .accent-line {
+      height: 4px;
+      width: 80px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      margin: 28px auto;
+      border-radius: 2px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .about-section {
+      margin-bottom: 80px;
+    }
+
+    .about-card {
+      background: white;
+      border-radius: 20px;
+      padding: 48px;
+      box-shadow: 0 2px 8px rgba(59, 91, 219, 0.08);
+      border: 1px solid rgba(235, 240, 255, 0.6);
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-bottom: 28px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-text {
+      font-size: 16px;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-weight: 400;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-top: 36px;
+    }
+
+    .team-member {
+      text-align: center;
+      padding: 32px 24px;
+      background: linear-gradient(135deg, var(--light-blue) 0%, rgba(235, 240, 255, 0.5) 100%);
+      border-radius: 16px;
+      border: 1px solid rgba(235, 240, 255, 0.6);
+    }
+
+    .member-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      letter-spacing: -0.2px;
+    }
+  </style>
+
+  <div class="page-container">
+    <div class="page-content">
+      <div class="page-header">
+        <h1 class="page-title">About COREPREP</h1>
+        <div class="accent-line"></div>
+        <p class="section-subtitle">Empowering students to ace their placements with comprehensive preparation tools</p>
+      </div>
+
+      <div class="about-section">
+        <div class="about-card">
+          <h2 class="section-title">Our Mission</h2>
+          <p class="section-text">
+            COREPREP is built with one purpose: to revolutionize how students prepare for placements. We combine subject
+            mastery, AI-powered mock interviews, and peer learning into one comprehensive platform.
+          </p>
+          <p class="section-text">
+            Every feature is designed to help you identify weak points, practice with real-world questions, and track
+            measurable progress. Your success in placements is our success.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-card">
+          <h2 class="section-title">Why COREPREP?</h2>
+          <p class="section-text">
+            Traditional placement prep is fragmented. Mock interview websites don't have practice questions. Subject
+            websites don't have interview simulation. We're different.
+          </p>
+          <p class="section-text">
+            COREPREP integrates everything: 5000+ curated questions across DBMS, OS, Networking, Data Structures, and
+            Algorithms. Real-time AI evaluation that mimics actual interview experience. Leaderboards to keep you
+            motivated. And a buddy system to learn alongside your peers.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-section">
+        <div class="about-card">
+          <h2 class="section-title">Meet Our Team</h2>
+          <p class="section-text">Built by students, for students. We understand the challenges because we've lived
+            them.</p>
+          <div class="team-grid">
+            <div class="team-member">
+              <div class="member-name">Prisha</div>
+            </div>
+            <div class="team-member">
+              <div class="member-name">Sahiba</div>
+            </div>
+            <div class="team-member">
+              <div class="member-name">Kavya</div>
+            </div>
+            <div class="team-member">
+              <div class="member-name">Shreya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

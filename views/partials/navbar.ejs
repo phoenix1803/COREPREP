@@ -1,0 +1,43 @@
+<nav class="bg-white shadow-sm">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-6">
+        <a href="/" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold" style="background:linear-gradient(135deg,var(--primary),#4B3BFF)">CP</div>
+          <div>
+            <div class="font-semibold text-lg text-[color:var(--secondary)]">COREPREP</div>
+            <div class="text-xs text-gray-400 -mt-1">Placement prep, AI assisted</div>
+          </div>
+        </a>
+
+        <div class="hidden md:flex items-center gap-3 text-sm text-gray-600">
+          <a href="/subjects" class="hover:text-[color:var(--primary)]">Subjects</a>
+          <a href="/mock" class="hover:text-[color:var(--primary)]">Mock AI</a>
+          <a href="/leaderboard" class="hover:text-[color:var(--primary)]">Leaderboard</a>
+          <a href="/buddies" class="hover:text-[color:var(--primary)]">Buddies</a>
+        </div>
+      </div>
+
+      <div>
+        <% if (!user) { %>
+          <a href="/login" class="px-4 py-2 text-sm rounded-md bg-[color:var(--primary)] text-white mr-2">Login</a>
+          <a href="/signup" class="px-4 py-2 text-sm rounded-md border border-gray-200">Signup</a>
+        <% } else { %>
+          <div class="flex items-center gap-3">
+            <a href="/dashboard" class="text-sm text-gray-700 hover:text-[color:var(--primary)]">Dashboard</a>
+            <div class="relative group">
+              <button class="flex items-center gap-2 px-3 py-1 rounded-md border">
+                <span class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium"><%= (user.full_name||'U')[0].toUpperCase() %></span>
+                <span class="text-sm hidden md:inline"><%= user.full_name || user.email %></span>
+              </button>
+              <div class="hidden group-hover:block absolute right-0 mt-2 bg-white border rounded shadow py-2 text-sm">
+                <a class="block px-4 py-2 hover:bg-gray-50" href="/profile">Profile</a>
+                <a class="block px-4 py-2 hover:bg-gray-50" href="/logout">Logout</a>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

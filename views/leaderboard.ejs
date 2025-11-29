@@ -1,0 +1,20 @@
+<% pageTitle='Leaderboard' %>
+<div class="card">
+  <h2 class="text-xl font-semibold">Leaderboard</h2>
+  <div class="mt-4">
+    <table class="w-full text-left text-sm">
+      <thead class="text-xs text-gray-500">
+        <tr><th>#</th><th>User</th><th>Points</th></tr>
+      </thead>
+      <tbody class="mt-2">
+        <% (rows || []).forEach((r, i) => { %>
+          <tr class="<%= i % 2 === 0 ? 'bg-white' : 'bg-gray-50' %>">
+            <td class="p-2"><%= i+1 %></td>
+            <td class="p-2"><%= r.full_name || r.email || ('User ' + (i+1)) %></td>
+            <td class="p-2 font-semibold"><%= r.points || 0 %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

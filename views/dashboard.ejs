@@ -1,0 +1,279 @@
+<% pageTitle='Dashboard' %>
+  <style>
+    .dashboard-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 60px 40px;
+    }
+
+    .dashboard-content {
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .header-info h1 {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--dark-blue);
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .header-info p {
+      font-size: 15px;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn-primary {
+      padding: 14px 28px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(59, 91, 219, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 91, 219, 0.4);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 36px;
+      margin-bottom: 60px;
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 2px 8px rgba(59, 91, 219, 0.08);
+      border: 1px solid rgba(235, 240, 255, 0.6);
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-bottom: 28px;
+      letter-spacing: -0.3px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--light-blue) 0%, rgba(235, 240, 255, 0.5) 100%);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid rgba(235, 240, 255, 0.6);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-bottom: 20px;
+      margin-top: 36px;
+      letter-spacing: -0.2px;
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .learning-card {
+      background: linear-gradient(135deg, var(--light-blue) 0%, rgba(235, 240, 255, 0.5) 100%);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(235, 240, 255, 0.6);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .learning-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-blue);
+    }
+
+    .learning-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 8px;
+    }
+
+    .learning-meta {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    .leaderboard-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      border-bottom: 1px solid rgba(235, 240, 255, 0.6);
+      font-size: 14px;
+    }
+
+    .leaderboard-item:last-child {
+      border-bottom: none;
+    }
+
+    .leaderboard-rank {
+      font-weight: 700;
+      color: var(--primary-blue);
+      min-width: 30px;
+    }
+
+    .leaderboard-name {
+      flex: 1;
+      margin-left: 16px;
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .leaderboard-score {
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    .leaderboard-item.current {
+      background: linear-gradient(135deg, rgba(59, 91, 219, 0.05), rgba(91, 127, 255, 0.05));
+      border-radius: 8px;
+    }
+  </style>
+
+  <div class="dashboard-container">
+    <div class="dashboard-content">
+      <div class="dashboard-header">
+        <div class="header-info">
+          <h1>Welcome, <%= user.full_name || user.email %>
+          </h1>
+          <p>Track your progress and continue learning</p>
+        </div>
+        <div class="header-actions">
+          <a href="/mock" class="btn-primary">Take Mock Interview</a>
+          <a href="/subjects" class="btn-primary">Practice Questions</a>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Main Stats & Learning -->
+        <div class="card">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Current Streak</div>
+              <div class="stat-value">7</div>
+              <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">days</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Mocks</div>
+              <div class="stat-value">3</div>
+              <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">completed</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Total Points</div>
+              <div class="stat-value">1.2K</div>
+              <div style="font-size: 11px; color: var(--text-light); margin-top: 4px;">earned</div>
+            </div>
+          </div>
+
+          <div class="section-title">Continue Learning</div>
+          <div class="learning-grid">
+            <a href="/subjects/dbms" class="learning-card" style="text-decoration: none; color: inherit;">
+              <div class="learning-title">DBMS • Normalization</div>
+              <div class="learning-meta">📚 2 questions left</div>
+            </a>
+            <a href="/subjects/os" class="learning-card" style="text-decoration: none; color: inherit;">
+              <div class="learning-title">Operating Systems • Processes</div>
+              <div class="learning-meta">📚 5 questions left</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Leaderboard Sidebar -->
+        <div class="card">
+          <h3 class="card-title">Leaderboard</h3>
+          <ol class="leaderboard-list">
+            <li class="leaderboard-item">
+              <span class="leaderboard-rank">1</span>
+              <span class="leaderboard-name">Alice Johnson</span>
+              <span class="leaderboard-score">3.2K</span>
+            </li>
+            <li class="leaderboard-item">
+              <span class="leaderboard-rank">2</span>
+              <span class="leaderboard-name">Bob Smith</span>
+              <span class="leaderboard-score">2.8K</span>
+            </li>
+            <li class="leaderboard-item current">
+              <span class="leaderboard-rank">3</span>
+              <span class="leaderboard-name"><strong>You</strong></span>
+              <span class="leaderboard-score">1.24K</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>

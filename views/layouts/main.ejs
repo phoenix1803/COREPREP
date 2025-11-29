@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>COREPREP — <%= typeof pageTitle !=='undefined' ? pageTitle : 'Learn & Mock' %>
+  </title>
+  <link rel="icon" type="image/png" href="/logo/logo.png" />
+
+  <!-- Tailwind CDN + Inter font -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --primary-blue: #3B5BDB;
+      --light-blue: #EBF0FF;
+      --accent-blue: #5B7FFF;
+      --dark-blue: #1e3a5f;
+      --text-dark: #1a1f2e;
+      --text-light: #6b7280;
+      --white: #ffffff;
+    }
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html,
+    body {
+      background: linear-gradient(135deg, #ffffff 0%, rgba(235, 240, 255, 0.3) 100%);
+      color: var(--text-dark);
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 8px rgba(59, 91, 219, 0.08);
+      border-bottom: 1px solid rgba(235, 240, 255, 0.6);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-weight: 900;
+      font-size: 28px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-menu {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-menu {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      position: relative;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--primary-blue);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-auth {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-btn-primary {
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      color: white;
+      box-shadow: 0 4px 12px rgba(59, 91, 219, 0.3);
+    }
+
+    .nav-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(59, 91, 219, 0.4);
+    }
+
+    .nav-btn-secondary {
+      background: transparent;
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+    }
+
+    .nav-btn-secondary:hover {
+      background: var(--primary-blue);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hamburger span {
+      width: 24px;
+      height: 2.5px;
+      background: var(--text-dark);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 767px) {
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(59, 91, 219, 0.08);
+      padding: 1.5rem;
+      border: 1px solid rgba(235, 240, 255, 0.6);
+    }
+
+    .btn {
+      transition: all 0.3s ease;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      color: white;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--dark-blue);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(235, 240, 255, 0.6);
+    }
+
+    footer a {
+      color: var(--primary-blue);
+    }
+
+    footer a:hover {
+      color: var(--dark-blue);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <img src="/logo/logo.png" alt="COREPREP"
+          style="height: 32px; width: auto; filter: brightness(0) saturate(100%) invert(18%) sepia(67%) saturate(1383%) hue-rotate(228%) brightness(98%) contrast(97%); transition: all 0.3s ease;" />
+        COREPREP
+      </a>
+
+      <div class="nav-menu">
+        <a href="/subjects" class="nav-link">Subjects</a>
+        <a href="/mock" class="nav-link">Mock Interview</a>
+        <a href="/leaderboard" class="nav-link">Leaderboard</a>
+        <a href="/about" class="nav-link">About</a>
+
+        <div class="nav-auth">
+          <% if (typeof user !=='undefined' && user) { %>
+            <a href="/profile" class="nav-link">Profile</a>
+            <a href="/dashboard" class="nav-btn nav-btn-primary">Dashboard</a>
+            <a href="/logout" class="nav-link">Logout</a>
+            <% } else { %>
+              <a href="/login" class="nav-btn nav-btn-secondary">Login</a>
+              <a href="/signup" class="nav-btn nav-btn-primary">Sign Up</a>
+              <% } %>
+        </div>
+      </div>
+
+      <button class="hamburger md:hidden">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="min-h-screen">
+    <%- body %>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-20 py-12 text-sm text-center text-gray-600">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+      <p>© 2025 COREPREP — Ace your placements</p>
+      <div class="mt-4 flex justify-center gap-6">
+        <a href="/about" class="hover:text-blue-600 transition">About</a>
+        <a href="/contact" class="hover:text-blue-600 transition">Contact</a>
+        <a href="/privacy" class="hover:text-blue-600 transition">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<% pageTitle = subject.name + ' — Questions' %>
+<div class="card">
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-2xl font-semibold"><%= subject.name %></h2>
+      <div class="text-sm text-gray-500">Topic list & recent questions</div>
+    </div>
+    <div>
+      <a href="/subjects" class="text-sm text-gray-600 hover:text-[color:var(--primary)]">← Back to subjects</a>
+    </div>
+  </div>
+
+  <% if (typeof progressForSubject !== 'undefined') { %>
+    <div class="mt-4">
+      <div class="text-sm text-gray-500">Progress: <strong><%= progressForSubject.percent %>%</strong></div>
+      <div class="w-full bg-gray-100 rounded-full h-2 mt-1">
+        <!-- put the percent value inside the width CSS; keep the '%' character as literal text after EJS injection -->
+        <div class="h-2 rounded-full" style="width:<%= progressForSubject.percent %>% background: linear-gradient(90deg, var(--primary), #4B3BFF)"></div>
+      </div>
+    </div>
+  <% } %>
+
+  <div class="mt-4 grid gap-3">
+    <% if (questions.length === 0) { %>
+      <div class="p-4 border rounded text-sm text-gray-500">No questions yet for this subject.</div>
+    <% } %>
+    <% questions.forEach(q => { %>
+      <a href="/subjects/<%= subject.slug %>/question/<%= q.id %>" class="block p-4 border rounded hover:shadow">
+        <div class="flex justify-between items-center">
+          <div>
+            <div class="font-medium"><%= q.topic || 'General' %></div>
+            <div class="text-xs text-gray-500 mt-1"><%= q.type.toUpperCase() %> · <%= q.difficulty %></div>
+          </div>
+          <div class="text-xs text-gray-400"><%= new Date(q.created_at).toLocaleDateString() %></div>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</div>

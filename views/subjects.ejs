@@ -1,0 +1,233 @@
+<% pageTitle='Subjects' %>
+  <style>
+    .page-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 80px 40px;
+    }
+
+    .page-content {
+      width: 100%;
+      max-width: 1280px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .page-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--dark-blue);
+      margin-bottom: 20px;
+      letter-spacing: -1.5px;
+    }
+
+    .page-subtitle {
+      font-size: 18px;
+      color: var(--text-light);
+      max-width: 500px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    .accent-line {
+      height: 4px;
+      width: 80px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      margin: 28px auto;
+      border-radius: 2px;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 36px;
+    }
+
+    .subject-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 2px 8px rgba(59, 91, 219, 0.08);
+      border: 1px solid rgba(235, 240, 255, 0.6);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 16px 40px rgba(59, 91, 219, 0.15);
+      border-color: var(--accent-blue);
+    }
+
+    .subject-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .subject-info {
+      flex: 1;
+    }
+
+    .subject-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .subject-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark-blue);
+      letter-spacing: -0.3px;
+    }
+
+    .subject-percent {
+      font-size: 24px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(235, 240, 255, 0.8);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--primary-blue), var(--accent-blue));
+      transition: width 0.3s ease;
+    }
+
+    .progress-stats {
+      font-size: 13px;
+      color: var(--text-light);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+  </style>
+
+  <div class="page-container">
+    <div class="page-content">
+      <div class="page-header">
+        <h1 class="page-title">Master Technical Subjects</h1>
+        <div class="accent-line"></div>
+        <p class="page-subtitle">Practice questions across all essential topics for placements</p>
+      </div>
+
+      <div class="subjects-grid">
+        <% subjects.forEach(s=> {
+          const p = progressMap[s.id] || {percent:0,total_answered:0,correct:0};
+          %>
+          <a href="/subjects/<%= s.slug %>" class="subject-card">
+            <div class="subject-header">
+              <div class="subject-info">
+                <div class="subject-icon">
+                  <%= s.icon || '📘' %>
+                </div>
+                <div class="subject-name">
+                  <%= s.name %>
+                </div>
+              </div>
+              <div class="subject-percent">
+                <%= p.percent %>%
+              </div>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: <%= p.percent %>%"></div>
+            </div>
+
+            <div class="progress-stats">
+              Answered: <strong>
+                <%= p.total_answered %>
+              </strong> • Correct: <strong>
+                <%= p.correct %>
+              </strong>
+            </div>
+          </a>
+          <% }) %>
+      </div>
+
+      <!-- Bookmarked Questions Section -->
+      <div style="margin-top: 100px;">
+        <h2
+          style="font-size: 32px; font-weight: 900; color: var(--dark-blue); margin-bottom: 40px; text-align: center;">
+          Saved for Later</h2>
+        <div id="bookmarkedContainer" style="display: none;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+            <div id="bookmarkedList"></div>
+          </div>
+          <div style="text-align: center; margin-top: 32px;">
+            <button onclick="clearBookmarks()"
+              style="padding: 12px 28px; background: #ef4444; color: white; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;">Clear
+              Bookmarks</button>
+          </div>
+        </div>
+        <div id="noBookmarks"
+          style="text-align: center; padding: 60px 20px; background: rgba(235, 240, 255, 0.3); border-radius: 20px;">
+          <p style="font-size: 16px; color: var(--text-light); font-weight: 500;">No bookmarked questions yet</p>
+          <p style="font-size: 14px; color: var(--text-light); margin-top: 8px;">Bookmark questions while practicing to
+            review them later</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function loadBookmarkedQuestions() {
+      const container = document.getElementById('bookmarkedContainer');
+      const listEl = document.getElementById('bookmarkedList');
+      const noBookmarks = document.getElementById('noBookmarks');
+
+      fetch('/api/bookmarks')
+        .then(r => r.json())
+        .then(data => {
+          if (data.bookmarks && data.bookmarks.length > 0) {
+            listEl.innerHTML = data.bookmarks.map(q => `
+              <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: 0 2px 8px rgba(59, 91, 219, 0.08); border: 1px solid rgba(235, 240, 255, 0.6);">
+                <div style="font-size: 12px; font-weight: 600; color: #3B5BDB; text-transform: uppercase; margin-bottom: 8px;">${q.subject}</div>
+                <p style="font-size: 14px; color: var(--text-dark); line-height: 1.6; margin-bottom: 12px;">${q.content.substring(0, 120)}${q.content.length > 120 ? '...' : ''}</p>
+                <div style="font-size: 12px; color: var(--text-light); margin-bottom: 12px;">Difficulty: <strong>${q.difficulty || 'medium'}</strong></div>
+                <a href="/subjects/${q.subject_slug}?q=${q.question_id}" style="display: inline-block; padding: 8px 16px; background: linear-gradient(135deg, #3B5BDB, #5B7FFF); color: white; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 600;">View Question</a>
+              </div>
+            `).join('');
+            container.style.display = 'block';
+            noBookmarks.style.display = 'none';
+          } else {
+            container.style.display = 'none';
+            noBookmarks.style.display = 'block';
+          }
+        })
+        .catch(err => {
+          console.error('Failed to load bookmarks:', err);
+          noBookmarks.style.display = 'block';
+        });
+    }
+
+    function clearBookmarks() {
+      if (confirm('Are you sure you want to clear all bookmarks?')) {
+        fetch('/api/bookmarks/clear', { method: 'POST' })
+          .then(r => r.json())
+          .then(() => loadBookmarkedQuestions())
+          .catch(err => console.error('Failed to clear bookmarks:', err));
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadBookmarkedQuestions);
+  </script>

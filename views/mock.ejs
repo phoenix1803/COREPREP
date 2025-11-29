@@ -1,0 +1,352 @@
+<% pageTitle='Mock Interview' %>
+  <style>
+    :root {
+      --primary-blue: #3B5BDB;
+      --light-blue: #EBF0FF;
+      --accent-blue: #5B7FFF;
+      --dark-blue: #1e3a5f;
+      --text-dark: #1a1f2e;
+      --text-light: #6b7280;
+      --white: #ffffff;
+    }
+
+    .mock-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 60px 40px;
+    }
+
+    .mock-content {
+      width: 100%;
+      max-width: 1400px;
+    }
+
+    .mock-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .mock-title {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--dark-blue);
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+    }
+
+    .mock-subtitle {
+      font-size: 16px;
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 36px;
+    }
+
+    @media (max-width: 1024px) {
+      .mock-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mock-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 2px 8px rgba(59, 91, 219, 0.08);
+      border: 1px solid rgba(235, 240, 255, 0.6);
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark-blue);
+      margin-bottom: 20px;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .question-info {
+      flex: 1;
+    }
+
+    .question-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark-blue);
+      margin-top: 8px;
+    }
+
+    .question-index {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+
+    .control-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-control {
+      padding: 10px 20px;
+      background: var(--primary-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-control:hover {
+      background: var(--dark-blue);
+      transform: translateY(-2px);
+    }
+
+    .btn-control.secondary {
+      background: var(--white);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+    }
+
+    .btn-control.secondary:hover {
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+
+    .transcript-area {
+      background: rgba(235, 240, 255, 0.4);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-y: auto;
+      min-height: 120px;
+      max-height: 200px;
+      border: 1px solid rgba(235, 240, 255, 0.8);
+    }
+
+    .textarea-input {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid rgba(235, 240, 255, 0.8);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+      resize: vertical;
+      min-height: 140px;
+      color: var(--text-dark);
+    }
+
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.1);
+    }
+
+    .textarea-input::placeholder {
+      color: var(--text-light);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      flex: 1;
+      min-width: 120px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 91, 219, 0.3);
+    }
+
+    .btn-action.secondary {
+      background: var(--white);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+    }
+
+    .btn-action.secondary:hover {
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 28px;
+    }
+
+    #result {
+      display: none;
+      background: linear-gradient(135deg, var(--light-blue), rgba(235, 240, 255, 0.5));
+      border-radius: 16px;
+      padding: 36px;
+      margin-top: 32px;
+    }
+
+    #result.show {
+      display: block;
+    }
+
+    .result-score {
+      font-size: 56px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      margin-top: 20px;
+    }
+
+    .result-text {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-card {
+      margin-bottom: 24px;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 400px;
+      overflow-y: auto;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .question-item {
+      padding: 12px;
+      background: rgba(235, 240, 255, 0.4);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+
+    .question-item:hover {
+      background: rgba(235, 240, 255, 0.8);
+      border-left-color: var(--primary-blue);
+    }
+  </style>
+
+  <div class="mock-container">
+    <div class="mock-content">
+      <div class="mock-header">
+        <h1 class="mock-title">Mock Interview</h1>
+      </div>
+
+      <div class="mock-grid">
+        <!-- Main Content -->
+        <div>
+          <div class="mock-card">
+            <div class="question-header">
+              <div class="question-info">
+                <label class="question-label">Question</label>
+                <h3 id="currentQuestionText" class="question-text">Loading...</h3>
+                <div id="qIndex" class="question-index"></div>
+              </div>
+              <div class="control-buttons">
+                <button id="startBtn" class="btn-control">Start</button>
+                <button id="stopBtn" class="btn-control secondary">Stop</button>
+              </div>
+            </div>
+
+            <div style="margin-top: 28px;">
+              <label class="question-label">Your Answer (Editable)</label>
+              <pre id="transcript" class="transcript-area">Waiting for input...</pre>
+              <textarea id="manualTranscript" class="textarea-input"
+                placeholder="Edit or type your answer here..."></textarea>
+            </div>
+
+            <div class="action-buttons">
+              <button id="saveAnswer" class="btn-action">Save Answer</button>
+              <button id="prevQ" class="btn-action secondary">Previous</button>
+              <button id="nextQ" class="btn-action secondary">Next</button>
+            </div>
+
+            <button id="submitBtn" class="btn-action submit-btn">Submit Mock Interview</button>
+
+            <div id="result">
+              <h3 class="card-title">Your Results</h3>
+              <div id="score" class="result-score">—</div>
+              <div id="weak" class="result-text"></div>
+              <div id="summary" class="result-text"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+          <div class="mock-card sidebar-card">
+            <h4 class="card-title">Questions</h4>
+            <ol id="questionList" class="question-list">
+              <li id="questionLoading" class="question-item">Loading questions…</li>
+            </ol>
+          </div>
+
+          <div class="mock-card sidebar-card">
+            <h4 class="card-title">Saved Answers</h4>
+            <div id="savedAnswers" class="result-text">No answers saved yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inject questions into the page -->
+  <script>
+    window.CANNED_QUESTIONS = <%= JSON.stringify(cannedQuestions || []) %>;
+    console.log('window.CANNED_QUESTIONS:', window.CANNED_QUESTIONS);
+  </script>
+
+  <!-- client script -->
+  <script src="/js/mock.js"></script>

@@ -1,0 +1,161 @@
+<% pageTitle='Buddies' %>
+<div class="grid md:grid-cols-3 gap-6">
+  <div class="col-span-2 card">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold">Buddies — Activity Feed</h2>
+      <div class="flex items-center gap-3">
+        <input id="searchEmail" placeholder="Search by email" class="border p-2 rounded text-sm" />
+        <button id="addFriendBtn" class="px-3 py-2 bg-[color:var(--primary)] text-white rounded">Add Friend</button>
+      </div>
+    </div>
+
+    <!-- Notifications (incoming requests) -->
+    <div id="requestsWrap" class="mt-4">
+      <h3 class="font-medium">Requests</h3>
+      <div id="requestsList" class="mt-2 space-y-2">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+
+    <div class="mt-6 space-y-3" id="updatesWrap">
+      <% if ((updates || []).length === 0) { %>
+        <div class="text-sm text-gray-500">No recent updates from buddies.</div>
+      <% } %>
+
+      <% (updates || []).forEach(u => { %>
+        <div class="p-3 border rounded">
+          <% if (u.type === 'attempt') { %>
+            <div class="text-sm"><strong><%= u.name %></strong> answered a question in <em><%= u.topic %></em> — <%= u.is_correct ? '<span class=\"text-green-600\">Correct</span>' : '<span class=\"text-red-600\">Wrong</span>' %></div>
+            <div class="text-xs text-gray-400 mt-1"><%= new Date(u.created_at).toLocaleString() %></div>
+          <% } else { %>
+            <div class="text-sm"><strong><%= u.name %></strong> completed a mock — Score: <strong><%= u.score %></strong></div>
+            <div class="text-xs text-gray-400 mt-1"><%= new Date(u.created_at).toLocaleString() %></div>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="flex items-center justify-between">
+      <h3 class="font-semibold">Your buddies</h3>
+      <div class="text-xs text-gray-400">Top performers</div>
+    </div>
+
+    <div id="buddyList" class="mt-3 space-y-2">
+      <% (buddies || []).forEach(b => { %>
+        <div class="flex items-center justify-between p-2 border rounded">
+          <div>
+            <div class="font-medium"><%= b.full_name || b.email %></div>
+            <div class="text-xs text-gray-400">Points: <%= b.points || 0 %></div>
+          </div>
+          <div>
+            <a class="px-2 py-1 border rounded text-sm" href="/profile?user_id=<%= b.id %>">View</a>
+          </div>
+        </div>
+      <% }) %>
+
+      <% if (!(buddies || []).length) { %>
+        <div class="text-sm text-gray-500">No buddies yet. Use Add Friend to invite classmates.</div>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Add friend search + request
+  document.getElementById('addFriendBtn').addEventListener('click', async () => {
+    const email = document.getElementById('searchEmail').value.trim();
+    if (!email) return alert('Enter an email to search');
+    const res = await fetch('/api/friends/search', {
+      method: 'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email })
+    });
+    const data = await res.json();
+    if (!data.ok) return alert('Search failed');
+    if (!data.found) return alert('User not found or this is your email');
+    if (!confirm(`Send friend request to ${data.user.full_name || data.user.email}?`)) return;
+    const reqRes = await fetch('/api/friends/request', {
+      method: 'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ buddy_id: data.user.id })
+    });
+    const reqData = await reqRes.json();
+    if (reqData.ok) {
+      alert('Request sent.');
+      // refresh requests list for the recipient cannot be triggered here, but we reload to refresh state
+      location.reload();
+    } else {
+      alert('Failed to send request.');
+    }
+  });
+
+  // Load incoming requests and render accept/decline
+  async function loadRequests() {
+    try {
+      const res = await fetch('/api/friends/requests'); // returns requests where YOU are the recipient
+      const data = await res.json();
+      const wrap = document.getElementById('requestsList');
+      wrap.innerHTML = '';
+      if (!data.ok || !data.requests.length) {
+        wrap.innerHTML = '<div class="text-sm text-gray-500">No incoming requests.</div>';
+        return;
+      }
+      for (const r of data.requests) {
+        const item = document.createElement('div');
+        item.className = 'flex items-center justify-between p-2 border rounded';
+        item.innerHTML = `
+          <div>
+            <div class="font-medium">${r.full_name || r.email}</div>
+            <div class="text-xs text-gray-400">Requested: ${new Date(r.created_at).toLocaleString()}</div>
+          </div>
+          <div class="flex gap-2">
+            <button data-id="${r.request_id}" class="acceptBtn px-2 py-1 rounded bg-green-600 text-white text-sm">Accept</button>
+            <button data-id="${r.request_id}" class="declineBtn px-2 py-1 rounded border text-sm">Decline</button>
+          </div>
+        `;
+        wrap.appendChild(item);
+      }
+
+      // attach handlers
+      document.querySelectorAll('.acceptBtn').forEach(b=>{
+        b.onclick = async (e)=>{
+          const id = e.target.getAttribute('data-id');
+          const resp = await fetch('/api/friends/respond', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ request_id: id, action: 'accept' })
+          });
+          const j = await resp.json();
+          if (j.ok) {
+            alert('Friend request accepted');
+            loadRequests();
+            setTimeout(()=>location.reload(), 300); // reload to show new buddy in sidebar
+          } else alert('Failed to accept');
+        };
+      });
+      document.querySelectorAll('.declineBtn').forEach(b=>{
+        b.onclick = async (e)=>{
+          const id = e.target.getAttribute('data-id');
+          const resp = await fetch('/api/friends/respond', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ request_id: id, action: 'decline' })
+          });
+          const j = await resp.json();
+          if (j.ok) {
+            alert('Friend request declined');
+            loadRequests();
+          } else alert('Failed to decline');
+        };
+      });
+
+    } catch (err) {
+      console.error('loadRequests', err);
+    }
+  }
+
+  // run on load
+  loadRequests();
+</script>
